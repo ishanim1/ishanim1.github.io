@@ -158,6 +158,10 @@ footer button {
   pointer-events: auto;
 }
 
+.footer-scene {
+  position: relative;
+}
+
 .footer-cow {
   position: absolute;
   left: 24%;     /* move left/right along the hill */
@@ -452,5 +456,84 @@ main.contact {
   .contact-art {
     width: 100%;
     margin-top: 18%;  
+  }
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  :root {
+    --gutter: 1.25rem;
+  }
+
+  body,
+  body.scroll-page {
+    min-height: 100dvh;   /* fits the visible screen on phones */
+  }
+
+  /* header: name and menu centred, menu items easier to tap */
+  header {
+    justify-content: center;
+    text-align: center;
+    row-gap: 0.35rem;
+  }
+
+  .site-name {
+    width: 100%;
+    font-size: 2.1rem;
+  }
+
+  nav {
+    gap: 1.75rem;
+  }
+
+  nav a {
+    font-size: 1.2rem;
+    padding: 0.25rem 0;
+  }
+
+  main {
+    padding-bottom: 2rem;
+  }
+
+  /* home: photo centred under the text */
+  .about-photo {
+    width: min(280px, 75%);
+    align-self: center;
+    margin-top: 0;
+  }
+
+  /* home: show the left part of the hill, twice as big, so the cows are tappable */
+  footer {
+    overflow-x: clip;
+  }
+
+  .footer-scene {
+    width: 200%;
+  }
+
+  /* research */
+  .project-title {
+    font-size: 1.3rem;
+    line-height: 1.35;
+  }
+
+  .project-links {
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  /* contact: smaller icons, more room for the text */
+  .contact .project-year {
+    grid-template-columns: 64px 1fr;
+    gap: 1rem;
+  }
+
+  .contact-label {
+    min-width: 5.2rem;
+  }
+
+  main.contact {
+    padding-top: 1.5rem;
   }
 }
