@@ -1,0 +1,456 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --gutter: clamp(1rem, 4vw, 3rem);   
+  --link: #9e0b4d;         /* colour of links inside pgs */
+  --link-hover: #5c0029;   /* colour while the mouse hovers over link */
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+
+body {
+  margin: 0;
+  font-family: "Ovo", serif;  
+  font-weight: 500;
+  background-color: rgb(197, 243, 242);   /* fallback */
+  background: linear-gradient(45deg in oklch, oklch(81.10% 0.0992 248.20) 0.0%, oklch(83.79% 0.0931 236.68) 25.0%, oklch(85.88% 0.0768 241.59) 50.0%, oklch(86.67% 0.0649 267.31) 75.0%, oklch(86.22% 0.0799 306.32) 100.0%);
+  background-attachment: fixed;   
+  color: #333;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;   
+  column-gap: 1.5rem;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: clamp(1.25rem, 3.5vw, 2.5rem);
+  padding-bottom: 1rem;
+  position: relative;
+}
+
+
+/* hand-drawn line under the header */
+header::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  bottom: 0;
+  height: 14px;   /* how tall the wobble is */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 6.5 C 60 3.5, 110 8.5, 175 6 S 300 3, 370 6.8 S 470 9, 545 5.2 S 690 3.8, 760 6.9 S 880 8.6, 950 5.4 S 1090 3.6, 1150 6.3 S 1185 7.2, 1197 5.6' fill='none' stroke='%23221a1a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  pointer-events: none;
+}
+
+
+nav {
+  display: flex;
+  gap: clamp(1rem, 5vw, 60px);
+}
+
+nav a {
+  font-size: clamp(1.1rem, 2.4vw, 1.75rem);
+  font-family: "Ovo", serif;
+  font-weight: 700;
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;   
+  text-underline-offset: 0.18em;
+}
+
+main {
+  flex: 1;
+  min-height: 0;
+  width: calc(100% - 2 * var(--gutter));
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 1rem;
+  padding-bottom: 3rem;
+  padding-left: 0.2rem;
+  padding-right: 0.2rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);  
+}
+
+.site-name {
+  font-family: "Ovo", serif;
+  font-size: clamp(2rem, 5.5vw, 4rem);
+  line-height: 1.2;
+  font-weight:700;
+  text-decoration: none;
+  color: #000000;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.about {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.about-photo {
+  width: clamp(160px, 25vw, 300px);
+  height: auto;
+  flex-shrink: 0;
+  margin-top: 0.7rem;    
+  border-radius: 14px;   
+}
+
+.about-text h1 {
+  margin-top: 0;
+}
+
+.footer-art {
+  display: block;
+  width: 100%;
+}
+
+
+@media (max-width: 900px), (max-height: 600px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    overflow-x: clip;
+  }
+}
+
+/* very narrow: photo goes under the text */
+@media (max-width: 700px) {
+  .about {
+    flex-direction: column;
+  }
+
+  .about-photo {
+    width: min(300px, 70%);
+  }
+}
+
+/* cow standing on the hill */
+footer {
+  position: relative;
+  pointer-events: none;
+}
+
+footer button {
+  pointer-events: auto;
+}
+
+.footer-cow {
+  position: absolute;
+  left: 24%;     /* move left/right along the hill */
+  bottom: 15%;   /* move up/down */
+  width: 10%;    /* size */
+  transform: rotate(4deg);  
+  transform-origin: bottom center;
+}
+
+.footer-cow,
+.footer-cow2 {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.footer-cow img,
+.footer-cow2 img {
+  display: block;
+  width: 100%;
+}
+
+/* second cow, to the left of the first and slightly lower */
+.footer-cow2 {
+  position: absolute;
+  left: 12%;     /* move left/right along the hill */
+  bottom: 11%;   /* move up/down */
+  width: 9%;     /* size */
+}
+
+/* thought bubble, shown when the cow is clicked  */
+.cow-bubble {
+  position: absolute;
+  left: 27%;     /* move left/right */
+  bottom: 39%;   /* move up/down */
+  width: 7%;     /* size */
+  pointer-events: none;
+  opacity: 0;
+}
+
+/* second cow's bubble, up and to its left */
+.cow-bubble2 {
+  left: 5.5%;    /* move left/right */
+  bottom: 32%;   /* move up/down */
+  width: 7.5%;   /* size */
+}
+
+.cow-bubble.show {
+  animation: bubble-float 3.5s ease-out;   /* total time on screen */
+}
+
+/* pops in, lingers above the cow, drifts up, then fades away */
+@keyframes bubble-float {
+  0%   { opacity: 0; transform: translateY(0); }
+  3%   { opacity: 1; transform: translateY(0); }
+  30%  { opacity: 1; transform: translateY(0); }      
+  75%  { opacity: 1; transform: translateY(-35%); }   
+  100% { opacity: 0; transform: translateY(-50%); }
+}
+
+/* ---------- Projects page ---------- */
+
+body.scroll-page {
+  height: auto;
+  min-height: 100vh;
+  overflow: visible;
+  overflow-x: clip;   
+}
+
+.project-year {
+  display: grid;
+  grid-template-columns: clamp(90px, 14vw, 160px) 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: 1.5rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.project-year:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.year-label {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  position: sticky;
+  top: 0;
+  align-self: start;
+}
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.project p {
+  margin: 0.4rem 0 0;
+}
+
+.project-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+main.projects .project-title {
+  font-weight: 700;
+}
+
+.project-meta {
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.9em;   
+  color: #555;
+}
+
+.project-links {
+  display: flex;
+  gap: 1.25rem;
+}
+
+main a {
+  color: var(--link);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.15em;
+  transition: color 0.2s ease;
+}
+
+main a:hover {
+  color: var(--link-hover);
+}
+
+@media (max-width: 700px) {
+  .project-year {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .year-label {
+    position: static;
+  }
+}
+
+/* ---------- Music page ---------- */
+
+.music-section {
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.music-section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.music-heading {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.music-photo {
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0.9rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.music-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   
+}
+
+.music-photo:empty {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(0, 0, 0, 0.35);
+}
+
+.music-photo:empty::before {
+  content: "photo";
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* ---------- Contact page ---------- */
+
+.contact-icon {
+  width: 100%;       
+  max-width: 145px;  
+}
+
+.contact .project-year {
+  grid-template-columns: clamp(95px, 15vw, 150px) 1fr;   
+  align-items: center;
+}
+
+/* contact text sizes */
+.contact .project-title {
+  font-size: clamp(1.4rem, 2.5vw, 1.75rem);  
+}
+
+.contact .project p {
+  font-size: clamp(1rem, 1.7vw, 1.15rem);    
+  display: flex;           
+  align-items: baseline;    
+}
+
+.contact-label {
+  display: inline-block;
+  min-width: 6.5rem;
+  flex-shrink: 0;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.85em;   
+  color: #555;
+}
+
+main.contact {
+  display: flex;
+  flex: 0 0 auto;         
+  align-items: flex-end;  
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 7vw, 5rem);  
+}
+
+.contact-list {
+  flex: 1;
+}
+
+.contact .project-year {
+  border-top: none;
+}
+
+.contact .project-year + .project-year {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 12' preserveAspectRatio='none'%3E%3Cpath d='M3 6.4 C 40 3.4, 80 8.6, 130 6 S 220 3.2, 275 6.8 S 360 8.8, 410 5.2 S 500 3.6, 545 6.6 S 585 7.4, 597 5.6' fill='none' stroke='%23221a1a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat top center / 100% 12px;
+}
+
+.contact .project-year:last-child {
+  padding-bottom: 0;   
+}
+
+.contact-art {
+  position: relative;   
+  width: 45%;           
+  flex-shrink: 0;
+  transform: translateY(8%);
+}
+
+.contact-cow {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transform: rotate(-2.5deg);  
+}
+
+.contact-cow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contact-bubble {
+  left: 16%;      /* move left/right (its tail should point at the cow's head) */
+  bottom: 93%;    /* move up/down */
+  width: 75%;     /* size */
+}
+
+@media (max-width: 900px) {
+  main.contact {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2rem;
+  }
+
+  .contact-art {
+    width: 100%;
+    margin-top: 18%;  
+  }
+}
