@@ -14,3 +14,16 @@ document.querySelectorAll("[data-bubble]").forEach((cow) => {
 
   bubble.addEventListener("animationend", () => bubble.classList.remove("show"));
 });
+
+// On the live site, use addresses without ".html" (/research, /music, /contact).
+// The links in the HTML keep ".html" so the pages still open straight from the folder.
+if (location.protocol.startsWith("http")) {
+  document.querySelectorAll('a[href$=".html"]').forEach((link) => {
+    const href = link.getAttribute("href");
+    if (!/^[a-z]+:/i.test(href)) link.setAttribute("href", href.replace(/\.html$/, ""));
+  });
+  if (location.pathname.endsWith(".html")) {
+    const clean = location.pathname.replace(/(\/index)?\.html$/, "") || "/";
+    history.replaceState(null, "", clean + location.search + location.hash);
+  }
+}
