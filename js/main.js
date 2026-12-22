@@ -1,6 +1,3 @@
-// Clicking a cow shows its thought bubble, which floats up and fades away.
-// Each cow button names its bubble with data-bubble="<id of the bubble>".
-// The motion and timing live in css/style.css (.cow-bubble.show / bubble-float).
 document.querySelectorAll("[data-bubble]").forEach((cow) => {
   const bubble = document.getElementById(cow.dataset.bubble);
   if (!bubble) return;
@@ -15,8 +12,7 @@ document.querySelectorAll("[data-bubble]").forEach((cow) => {
   bubble.addEventListener("animationend", () => bubble.classList.remove("show"));
 });
 
-// On the live site, use addresses without ".html" (/research, /music, /contact).
-// The links in the HTML keep ".html" so the pages still open straight from the folder.
+
 if (location.protocol.startsWith("http")) {
   document.querySelectorAll('a[href$=".html"]').forEach((link) => {
     const href = link.getAttribute("href");
