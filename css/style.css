@@ -281,12 +281,6 @@ main.projects .project-title {
   color: #555;
 }
 
-/* award line under a project (Ovo has no bold weight, so the stroke thickens it) */
-.project-award {
-  font-weight: 700;
-  -webkit-text-stroke: 0.45px currentColor;
-}
-
 .project-links {
   display: flex;
   gap: 1.25rem;
@@ -529,7 +523,6 @@ main.contact {
     gap: 0.5rem 1.25rem;
   }
 
-  /* contact: smaller icons, more room for the text */
   .contact .project-year {
     grid-template-columns: 64px 1fr;
     gap: 1rem;
